@@ -124,11 +124,6 @@ Cette séparation permet de faire évoluer l'affichage sans toucher à la collec
 
 ---
 
-## Ma contribution
-
-Au sein du groupe, j'ai pris en charge la **couche `models`**, qui définit les structures de données utilisées par les services et l'affichage.
-
----
 
 ## Auteur
 
