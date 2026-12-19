@@ -1,0 +1,12 @@
+# Environnement virtuel Python
+.venv/
+
+# Fichiers générés par l'interpréteur Python
+__pycache__/
+*.py[cod]
+
+# Fichiers temporaires des outils de test
+.pytest_cache/
+
+# Configuration locale de l'éditeur
+.vscode/
