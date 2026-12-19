@@ -1,5 +1,7 @@
 # linux-monitoring
 
+[![CI](https://github.com/YvanSeukou/linux-monitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/YvanSeukou/linux-monitoring/actions/workflows/ci.yml)
+
 Outil en ligne de commande, écrit en Python, pour **superviser un système Linux** depuis le terminal : informations système, utilisation du matériel en temps réel, exploration des fichiers et analyse des processus.
 
 Projet de groupe réalisé dans le cadre du **Mastère Ingénierie DevOps (ESGI)**.
@@ -13,7 +15,7 @@ L'outil propose **4 commandes** :
 | Commande | Rôle |
 |---|---|
 | `system` | Inventaire du système : nom de la machine, noyau et version, architecture, nombre de CPU logiques, UID/GID, groupes, répertoire courant, PID/PPID, charge moyenne et variables d'environnement |
-| `hardware` | Utilisation du **CPU, de la RAM et du disque**, en affichage unique ou en **surveillance continue** avec rafraîchissement configurable |
+| `hardware` | Utilisation du **CPU et de la mémoire**, en affichage unique ou en **surveillance continue** avec rafraîchissement configurable |
 | `files` | Exploration du système de fichiers : listage d'un dossier, parcours récursif ou affichage en **arborescence** |
 | `processes` | Liste des processus, avec **filtrage par nom**, **tri par consommation mémoire** et **limitation** du nombre de résultats |
 
@@ -22,7 +24,7 @@ L'outil propose **4 commandes** :
 ## Prérequis
 
 - Linux
-- Python 3
+- Python 3 (bibliothèque standard uniquement, aucune dépendance externe)
 
 ---
 
@@ -57,13 +59,13 @@ python3 main.py hardware --watch 2
 
 ```bash
 # Contenu d'un dossier
-python3 main.py files /var/log
+python3 main.py files --path /var/log
 
 # Parcours récursif
-python3 main.py files /var/log --recursive
+python3 main.py files --path /var/log --recursive
 
 # Affichage en arborescence
-python3 main.py files /var/log --tree
+python3 main.py files --path /var/log --tree
 ```
 
 ### Processus
@@ -91,9 +93,19 @@ python3 main.py processes --help
 
 ---
 
+## Tests
+
+```bash
+python3 -m unittest discover tests
+```
+
+Les tests et les commandes sont exécutés automatiquement à chaque push par un pipeline **GitHub Actions**, sur Python 3.10, 3.11 et 3.12.
+
+---
+
 ## Architecture
 
-Le projet est organisé en **trois couches**, chacune avec une responsabilité unique :
+Le projet est organisé en **quatre couches**, chacune avec une responsabilité unique :
 
 ```
 linux-monitoring/
@@ -102,15 +114,18 @@ linux-monitoring/
     ├── cli/                     # Interface en ligne de commande
     │   ├── arguments.py         #   définition des commandes et options (argparse)
     │   └── display.py           #   mise en forme de l'affichage dans le terminal
+    ├── parsers/                 # Analyse des fichiers /proc (cpuinfo, meminfo, processus)
     ├── services/                # Logique métier : collecte des données sur le système
     │   ├── system_service.py
     │   ├── hardware_service.py
     │   ├── filesystem_service.py
     │   └── process_service.py
     └── models/                  # Structures de données manipulées par les services
+tests/                           # 50 tests unitaires (unittest)
 ```
 
 - **cli** : reçoit et valide les arguments de l'utilisateur, puis affiche les résultats.
+- **parsers** : transforment le contenu brut de `/proc` en données structurées.
 - **services** : interrogent le système Linux et renvoient des données structurées.
 - **models** : définissent les objets échangés entre les services et l'affichage.
 
@@ -124,11 +139,6 @@ Cette séparation permet de faire évoluer l'affichage sans toucher à la collec
 
 ---
 
-## Ma contribution
-
-Au sein du groupe, j'ai pris en charge la **couche `models`**, qui définit les structures de données utilisées par les services et l'affichage.
-
----
 
 ## Auteur
 

@@ -1,4 +1,5 @@
 from monitoring.models.hardware import HardwareInfo
+from monitoring.models.filesystem import FileInfo
 from monitoring.models.process import ProcessInfo
 
 
